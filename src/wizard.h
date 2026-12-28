@@ -1,0 +1,17 @@
+#define IDD_WELCOME 201
+#define IDD_LICENSE 202
+#define IDD_FOLDER 203
+#define IDD_PARTS 204
+#define IDD_PROGRESS 205
+#define IDD_FINISH 206
+
+#define IDC_TITLE 301
+#define IDC_TEXT 302
+#define IDC_ACCEPT 303
+#define IDC_PATH 304
+#define IDC_BROWSE 305
+#define IDC_VOICE 306
+#define IDC_STARTUP 307
+#define IDC_BAR 308
+#define IDC_STATUS 309
+#define IDC_RUN 310

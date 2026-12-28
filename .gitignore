@@ -1,0 +1,5 @@
+out/
+src/config.h
+src/pubkey.h
+publish.local.ps1
+*.xml
