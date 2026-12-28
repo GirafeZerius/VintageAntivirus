@@ -4,12 +4,9 @@ setlocal
 cd /d "%~dp0"
 call "C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Auxiliary\Build\vcvarsall.bat" x86 >nul || exit /b 1
 if not exist out mkdir out
-if not exist src\config.h copy src\config.example.h src\config.h >nul
-rem Placeholder until publish.ps1 creates your own signing key.
-if not exist src\pubkey.h echo static const BYTE PUBKEY[276] = {0};> src\pubkey.h
 set CF=/nologo /arch:IA32 /W3 /O1 /GS- /Gs9999999 /Oi- /Zl
 set LF=/NODEFAULTLIB /ENTRY:Entry /SUBSYSTEM:WINDOWS /MANIFEST:NO /STACK:524288,524288
-set LIBS=kernel32.lib user32.lib gdi32.lib msimg32.lib advapi32.lib shell32.lib ole32.lib uuid.lib comctl32.lib urlmon.lib oleaut32.lib wbemuuid.lib wininet.lib
+set LIBS=kernel32.lib user32.lib gdi32.lib msimg32.lib advapi32.lib shell32.lib ole32.lib uuid.lib comctl32.lib urlmon.lib oleaut32.lib wbemuuid.lib
 
 > out\vintage.rc echo 1 24 "..\\src\\app.manifest"
 >>out\vintage.rc echo 1 ICON "..\\src\\app.ico"

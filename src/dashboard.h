@@ -35,8 +35,6 @@ static void Dashboard(HDC dc)
     Card(dc, 240, c == 2, L"Comodo firewall",
          c == 2 ? L"Installed and running." : c ? L"Installed, but its service is not running." :
          L"Not found. Install it, or keep Windows Firewall switched on.");
-    wsprintfW(s, L"Build %u. %s", BUILD, UpToDate() ? L"Checked within the last week." : L"Not checked recently. Press Update now.");
-    Card(dc, 322, UpToDate(), L"Updates", s);
 }
 
 static void SetRealtime(BOOL on)
@@ -45,6 +43,6 @@ static void SetRealtime(BOOL on)
     if (on && !started) { StartMonitor(); started = TRUE; }
     realtime = on;
     SetWindowTextW(GetDlgItem(win, ID_RT), on ? L"Turn off" : L"Turn on");
-    SecurityCenter(on, UpToDate(), FALSE);
+    SecurityCenter(on, nsigs > 0, FALSE);
     InvalidateRect(win, NULL, TRUE);
 }

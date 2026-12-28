@@ -36,14 +36,13 @@ For Windows 95 and 98, see the [`lite` branch](../../tree/lite).
 |---|---|
 | `src/main.c` and `src/scanner.h`, `startup.h`, `quarantine.h`, `monitor.h`, `dashboard.h` | main program |
 | `src/system.h` | Security Center, Comodo, hardening |
-| `src/update.h` | signed updates |
 | `src/setup.c`, `wizard.rc` | installer |
 
 ## Versions
 
 | Windows | Program | Features |
 |---|---|---|
-| XP | `VintageSetup.exe` | scanner, real-time monitor, quarantine, startup check, hardening, Security Center, updates |
+| XP | `VintageSetup.exe` | scanner, real-time monitor, quarantine, startup check, hardening, Security Center |
 | 2000 | `VintageSetup.exe` | the same, without Security Center |
 | 95, 98 | `VintageLite.exe` | offline scanner, startup list, quarantine ([`lite` branch](../../tree/lite)) |
 
@@ -60,15 +59,6 @@ The programs are written to `out\`.
 ## Signatures
 
 Add one SHA-256 hash per line to `signatures.txt`.
-
-## Online updates (optional)
-
-1. Copy `src/config.example.h` to `src/config.h` and set your update address.
-2. Copy `publish.local.example.ps1` to `publish.local.ps1` and set your server.
-3. Run `publish.ps1`. It creates a signing key in your user folder. Keep it private and back it up.
-4. Build and distribute after that first run, so the program contains your public key.
-
-Updates are RSA-signed, so a tampered server or network cannot make the program run other code.
 
 ## Voice (optional)
 

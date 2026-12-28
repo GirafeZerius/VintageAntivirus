@@ -1,9 +1,7 @@
 /* Vintage Antivirus: main window. The other modules are included below. */
 #include "common.h"
 #include <dbt.h>
-#include <urlmon.h>
 #include "system.h"
-#include "update.h"
 
 #define ID_QUICK 101
 #define ID_FOLDER 102
@@ -22,7 +20,6 @@
 #define ID_COMODO 112
 #define ID_OPEN 113
 #define ID_EXIT 114
-#define ID_UPDATE 115
 #define MAXSIG 20000
 #define XORKEY 0x5A
 
@@ -77,7 +74,6 @@ static void Command(int id)
     else if (id == ID_RESTORE) Restore();
     else if (id == ID_DASH) { ShowList(3); Status(L"Ready."); }
     else if (id == ID_RT) SetRealtime(!realtime);
-    else if (id == ID_UPDATE) { Status(L"Checking for updates..."); CheckForUpdate(win); }
     else if (id == ID_COMODO) { if (!OpenComodo(win)) Status(L"Comodo's program was not found."); }
     else if (id == ID_HARDEN) {
         if (MessageBoxW(win, L"This will:\n- turn off AutoRun on all drives\n- turn off Remote Desktop and Remote Assistance\n"
@@ -108,7 +104,6 @@ static LRESULT CALLBACK Proc(HWND h, UINT m, WPARAM w, LPARAM l)
         Child(h, L"BUTTON", L"Protect", BS_PUSHBUTTON, 622, 166, 120, 27, ID_HARDEN);
         Child(h, L"BUTTON", L"Undo", BS_PUSHBUTTON, 622, 196, 120, 27, ID_UNDO);
         Child(h, L"BUTTON", L"Open Comodo", BS_PUSHBUTTON, 622, 262, 120, 27, ID_COMODO);
-        Child(h, L"BUTTON", L"Update now", BS_PUSHBUTTON, 622, 344, 120, 27, ID_UPDATE);
         list = Child(h, WC_LISTVIEWW, L"", LVS_REPORT | LVS_SHOWSELALWAYS | WS_BORDER, 166, 72, 600, 370, 1);
         ListView_SetExtendedListViewStyle(list, LVS_EX_FULLROWSELECT | LVS_EX_GRIDLINES);
         Column(0, L"Item", 210); Column(1, L"Location", 520);
@@ -137,24 +132,6 @@ static LRESULT CALLBACK Proc(HWND h, UINT m, WPARAM w, LPARAM l)
         Balloon(msg);
         if (view == 3) InvalidateRect(h, NULL, TRUE);
         return 0; }
-    case WM_TIMER: CheckForUpdate(h); return 0;
-    case WM_UPDATED:
-        if (w == UP_FAILED) Status(L"Update check failed. It will be tried again later.");
-        else {
-            LoadSigs();
-            SecurityCenter(realtime, UpToDate(), FALSE);
-            Status(w == UP_CURRENT ? L"Vintage Antivirus is up to date." : L"Update installed.");
-            if (view == 3) InvalidateRect(h, NULL, TRUE);
-        }
-        if (w == UP_PROGRAM && !busy) {
-            /* Restart into the new program. */
-            WCHAR exe[PATHLEN], cmd[PATHLEN + 16]; STARTUPINFOW si = { sizeof si }; PROCESS_INFORMATION pi;
-            GetModuleFileNameW(NULL, exe, PATHLEN);
-            wsprintfW(cmd, L"\"%s\"%s", exe, IsWindowVisible(h) ? L"" : L" /tray");
-            DestroyWindow(h);
-            if (CreateProcessW(exe, cmd, NULL, NULL, FALSE, 0, NULL, NULL, &si, &pi)) { CloseHandle(pi.hThread); CloseHandle(pi.hProcess); }
-        }
-        return 0;
     case WM_DEVICECHANGE:
         /* A USB stick or disc arrived: warn if it carries autorun.inf. */
         if (w == DBT_DEVICEARRIVAL && ((DEV_BROADCAST_HDR *)l)->dbch_devicetype == DBT_DEVTYP_VOLUME) {
@@ -189,7 +166,7 @@ static LRESULT CALLBACK Proc(HWND h, UINT m, WPARAM w, LPARAM l)
         return 0; }
     case WM_DESTROY:
         stop = 1; realtime = 0;
-        SecurityCenter(FALSE, UpToDate(), FALSE);
+        SecurityCenter(FALSE, nsigs > 0, FALSE);
         Shell_NotifyIconW(NIM_DELETE, &tray);
         PostQuitMessage(0);
         return 0;
@@ -231,8 +208,6 @@ void Entry(void)
     Shell_NotifyIconW(NIM_ADD, &tray);
     ShowList(3);
     SetRealtime(TRUE);
-    CheckForUpdate(h);
-    SetTimer(h, 1, 4 * 60 * 60 * 1000, NULL);
     if (!Contains(GetCommandLineW(), L" /tray")) ShowWindow(h, SW_SHOWNORMAL);
     while (GetMessageW(&msg, NULL, 0, 0) > 0)
         if (!IsDialogMessageW(h, &msg)) { TranslateMessage(&msg); DispatchMessageW(&msg); }

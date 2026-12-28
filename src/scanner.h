@@ -123,12 +123,12 @@ static DWORD WINAPI ScanThread(LPVOID unused)
 
 static void ShowList(int v)
 {
-    static const int cards[] = { ID_RT, ID_HARDEN, ID_UNDO, ID_COMODO, ID_UPDATE };
+    static const int cards[] = { ID_RT, ID_HARDEN, ID_UNDO, ID_COMODO };
     int i;
     view = v;
     ListView_DeleteAllItems(list);
     ShowWindow(list, v == 3 ? SW_HIDE : SW_SHOW);
-    for (i = 0; i < 5; i++) ShowWindow(GetDlgItem(win, cards[i]), v == 3 ? SW_SHOW : SW_HIDE);
+    for (i = 0; i < 4; i++) ShowWindow(GetDlgItem(win, cards[i]), v == 3 ? SW_SHOW : SW_HIDE);
     InvalidateRect(win, NULL, TRUE);
 }
 
