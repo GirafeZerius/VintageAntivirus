@@ -25,8 +25,4 @@ powershell -NoProfile -ExecutionPolicy Bypass -File oldwin.ps1 out\vintage.exe 5
 rc /nologo /i src /fo out\setup.res out\setup.rc || exit /b 1
 cl %CF% /Fo:out\setup.obj /Fe:out\VintageSetup.exe src\setup.c out\setup.res /link %LF% %LIBS% || exit /b 1
 powershell -NoProfile -ExecutionPolicy Bypass -File oldwin.ps1 out\VintageSetup.exe 5 0 || exit /b 1
-> out\lite.rc echo 1 ICON "..\\src\\app.ico"
-rc /nologo /fo out\lite.res out\lite.rc || exit /b 1
-cl %CF% /Fo:out\lite.obj /Fe:out\VintageLite.exe src\lite.c out\lite.res /link %LF% kernel32.lib user32.lib gdi32.lib advapi32.lib shell32.lib ole32.lib || exit /b 1
-powershell -NoProfile -ExecutionPolicy Bypass -File oldwin.ps1 out\VintageLite.exe 4 0 || exit /b 1
 echo Built out\VintageSetup.exe

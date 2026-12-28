@@ -28,7 +28,7 @@ and flags `autorun.inf`. Do not rely on it to protect a computer.
 2. The dashboard opens. Closing the window leaves protection running in the tray.
 3. To remove it, use Add/Remove Programs, then delete the program folder.
 
-On 95 and 98, copy `VintageLite.exe` and `signatures.txt` into the same folder and run it.
+For Windows 95 and 98, see the [`lite` branch](../../tree/lite).
 
 ## Project layout
 
@@ -38,7 +38,6 @@ On 95 and 98, copy `VintageLite.exe` and `signatures.txt` into the same folder a
 | `src/system.h` | Security Center, Comodo, hardening |
 | `src/update.h` | signed updates |
 | `src/setup.c`, `wizard.rc` | installer |
-| `src/lite.c` | 95/98 version |
 
 ## Versions
 
@@ -46,7 +45,7 @@ On 95 and 98, copy `VintageLite.exe` and `signatures.txt` into the same folder a
 |---|---|---|
 | XP | `VintageSetup.exe` | scanner, real-time monitor, quarantine, startup check, hardening, Security Center, updates |
 | 2000 | `VintageSetup.exe` | the same, without Security Center |
-| 95, 98 | `VintageLite.exe` | offline scanner, startup list, quarantine |
+| 95, 98 | `VintageLite.exe` | offline scanner, startup list, quarantine ([`lite` branch](../../tree/lite)) |
 
 It has not yet been verified on real 95, 98 or 2000 machines.
 
